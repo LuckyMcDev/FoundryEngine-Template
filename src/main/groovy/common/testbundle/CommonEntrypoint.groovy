@@ -127,8 +127,6 @@ class CommonEntrypoint implements BundleEntrypoint {
 			.template(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)
 			.unlockedBy("has_netherite", InventoryChangeTrigger.TriggerInstance.hasItems(Items.NETHERITE_INGOT))
 
-	private static final SoundBuilder MY_SOUND = SoundBuilder.create(id("test"))
-
 	private static final TagBuilder<Block> MY_TAG = TagBuilder.create(id("my_ores"), Registries.BLOCK)
 			.add(Blocks.IRON_ORE.builtInRegistryHolder().key())
 			.addTag(BlockTags.GOLD_ORES)
@@ -145,7 +143,6 @@ class CommonEntrypoint implements BundleEntrypoint {
 			it.blocks(MY_BLOCK, GHOST_BLOCK)
 			it.recipes(SHAPED_RECIPE, SHAPELESS_RECIPE, SMELTING_RECIPE, BLASTING_RECIPE,
 					SMOKING_RECIPE, CAMPFIRE_RECIPE, STONECUTTING_RECIPE, SMITHING_TRANSFORM_RECIPE)
-			it.sounds(MY_SOUND)
 			it.tags(MY_TAG)
 		}
 

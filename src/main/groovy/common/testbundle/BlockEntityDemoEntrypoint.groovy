@@ -20,7 +20,7 @@ class BlockEntityDemoEntrypoint implements BundleEntrypoint {
 	public static final BlockEntityBuilder<?> COUNTER_BE = BlockEntityBuilder.create(id("counter"))
 			.tick { level, pos, state, be ->
 				// read stored value, tick logic
-				println "Counter BE ticking at $pos"
+				//println "Counter BE ticking at $pos"
 			}
 			.onLoad { input ->
 				println "Counter BE loaded"
