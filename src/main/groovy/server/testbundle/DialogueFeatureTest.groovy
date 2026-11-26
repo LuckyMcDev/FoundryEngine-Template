@@ -1,6 +1,6 @@
 package server.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.dialogue.DialogueMod
 import de.luckymcdev.foundryengine.dialogue.common.DialogueNode
@@ -11,7 +11,7 @@ import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 class DialogueFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
-		def id = FeatureTestSupport.id("dialogue_smoke_test")
+		def id = TB.id("dialogue_smoke_test")
 		def createTree = {
 			def tree = new DialogueTree(id, "start")
 			def start = new DialogueNode("start", "Tester", "Choose an option.")
@@ -21,7 +21,7 @@ class DialogueFeatureTest implements BundleEntrypoint {
 			tree
 		}
 
-		FeatureTestSupport.check("dialogue tree, choices, and NBT round trip") {
+		TB.check("dialogue tree, choices, and NBT round trip") {
 			def tree = createTree()
 			def start = tree.getNode("start")
 			assert tree.getNode(tree.getRootNodeId()) == start
@@ -32,9 +32,9 @@ class DialogueFeatureTest implements BundleEntrypoint {
 		}
 
 		if (!DialogueMod.isEnabled()) {
-			FeatureTestSupport.skip("dialogue manager registration", "dialogue module is disabled")
+			TB.skip("dialogue manager registration", "dialogue module is disabled")
 		} else {
-			FeatureTestSupport.check("dialogue manager registration and removal") {
+			TB.check("dialogue manager registration and removal") {
 				def manager = Common.getDialogueManager()
 				assert manager != null
 				def tree = createTree()
@@ -48,6 +48,6 @@ class DialogueFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("dialogues")
+		TB.unloaded("dialogues")
 	}
 }

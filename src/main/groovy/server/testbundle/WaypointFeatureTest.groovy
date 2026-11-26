@@ -1,6 +1,6 @@
 package server.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.color.Color
 import de.luckymcdev.foundryengine.waypoint.common.Waypoint
@@ -8,7 +8,7 @@ import de.luckymcdev.foundryengine.waypoint.common.Waypoint
 class WaypointFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
-		FeatureTestSupport.check("waypoint data serialization") {
+		TB.check("waypoint data serialization") {
 			def waypoint = new Waypoint("Smoke Test", "T", 10, 64, -20, Color.CYAN)
 			def restored = Waypoint.fromNbt(waypoint.toNbt())
 			assert restored.name() == waypoint.name()
@@ -22,6 +22,6 @@ class WaypointFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("waypoints")
+		TB.unloaded("waypoints")
 	}
 }

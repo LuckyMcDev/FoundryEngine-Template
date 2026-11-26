@@ -1,6 +1,6 @@
 package client.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.ui.client.widget.ButtonWidget
 import de.luckymcdev.foundryengine.ui.client.widget.PanelWidget
@@ -9,7 +9,7 @@ import de.luckymcdev.foundryengine.util.common.color.Color
 class WidgetFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
-		FeatureTestSupport.check("Foundry UI widget configuration") {
+		TB.check("Foundry UI widget configuration") {
 			def panel = new PanelWidget()
 			panel.setBackgroundColor(Color.LIGHT_GRAY)
 			panel.setBorder(Color.RED, 2)
@@ -26,6 +26,6 @@ class WidgetFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("UI widgets")
+		TB.unloaded("UI widgets")
 	}
 }

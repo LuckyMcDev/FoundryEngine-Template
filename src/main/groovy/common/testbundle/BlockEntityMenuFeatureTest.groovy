@@ -10,18 +10,18 @@ import net.minecraft.world.SimpleContainer
 
 class BlockEntityMenuFeatureTest implements BundleEntrypoint {
 	private static final BlockEntityBuilder<?> COUNTER = BlockEntityBuilder.create(
-			FeatureTestSupport.id("smoke_test_counter"))
+			TB.id("smoke_test_counter"))
 			.tick { level, pos, state, blockEntity -> }
 			.onLoad { input -> }
 			.onSave { output -> }
 
 	private static final BlockBuilder COUNTER_BLOCK = BlockBuilder.create(
-			FeatureTestSupport.id("smoke_test_counter_block"))
+			TB.id("smoke_test_counter_block"))
 			.properties { it.strength(2.0f, 3.0f) }
 			.blockEntity(COUNTER)
 
 	private static final MenuBuilder<EngineMenu> MENU = MenuBuilder.<EngineMenu>create(
-			FeatureTestSupport.id("smoke_test_menu"))
+			TB.id("smoke_test_menu"))
 			.supplier { type, containerId, playerInventory ->
 				EngineMenu.builder()
 						.container(new SimpleContainer(9))
@@ -31,13 +31,13 @@ class BlockEntityMenuFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onLoad() {
-		FeatureTestSupport.check("block entity callbacks and block binding") {
+		TB.check("block entity callbacks and block binding") {
 			assert COUNTER.hasTick()
 			assert COUNTER.getBlockBuilders().contains(COUNTER_BLOCK)
 		}
 
-		FeatureTestSupport.check("menu builder factory") {
-			assert MENU.getId() == FeatureTestSupport.id("smoke_test_menu")
+		TB.check("menu builder factory") {
+			assert MENU.getId() == TB.id("smoke_test_menu")
 			assert MENU.getOrCreate() != null
 		}
 
@@ -49,6 +49,6 @@ class BlockEntityMenuFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("block entities and menus")
+		TB.unloaded("block entities and menus")
 	}
 }

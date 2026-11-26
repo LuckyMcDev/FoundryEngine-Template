@@ -13,19 +13,17 @@ class EventFeatureTest implements BundleEntrypoint {
 		PlayerEvents.tick {
 			if (!observedPlayerTick) {
 				observedPlayerTick = true
-				de.luckymcdev.foundryengine.Common.LOGGER.info(
-						"[TestBundle] PASS: player tick callback dispatched")
+				TB.log("[TestBundle] PASS: player tick callback dispatched", [] as Object[])
 			}
 		}
 		BundleEvents.vanillaGame {
 			if (!observedVanillaEvent) {
 				observedVanillaEvent = true
-				de.luckymcdev.foundryengine.Common.LOGGER.info(
-						"[TestBundle] PASS: vanilla game event callback dispatched")
+				TB.log("[TestBundle] PASS: vanilla game event callback dispatched", [] as Object[])
 			}
 		}
 
-		FeatureTestSupport.check("player and vanilla event subscriptions") {
+		TB.check("player and vanilla event subscriptions") {
 			assert PlayerEvents.TICK != null
 			assert BundleEvents.VANILLA_GAME != null
 		}
@@ -33,6 +31,6 @@ class EventFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("event subscriptions")
+		TB.unloaded("event subscriptions")
 	}
 }

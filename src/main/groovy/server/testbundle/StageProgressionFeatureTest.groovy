@@ -1,6 +1,6 @@
 package server.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.game.GameMod
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
@@ -10,14 +10,14 @@ class StageProgressionFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
 		if (!GameMod.isEnabled()) {
-			FeatureTestSupport.skip("stage registration and parent progression", "game module is disabled")
+			TB.skip("stage registration and parent progression", "game module is disabled")
 		} else {
-			FeatureTestSupport.check("stage registration and parent progression") {
+			TB.check("stage registration and parent progression") {
 				def handler = Common.getGameStageHandler()
 				assert handler != null
 				def registry = handler.getStageRegistry()
-				def parent = FeatureTestSupport.id("smoke_test_parent")
-				def child = FeatureTestSupport.id("smoke_test_child")
+				def parent = TB.id("smoke_test_parent")
+				def child = TB.id("smoke_test_child")
 				registry.register(parent, Component.literal("Test Parent"), Component.literal("Parent stage"))
 				registry.register(child, Component.literal("Test Child"), Component.literal("Child stage"), parent)
 
@@ -35,6 +35,6 @@ class StageProgressionFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("progression stages")
+		TB.unloaded("progression stages")
 	}
 }

@@ -1,6 +1,6 @@
 package client.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.Client
 import de.luckymcdev.foundryengine.post.PostProcessingMod
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
@@ -9,11 +9,11 @@ class ScreenEffectsFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
 		if (!PostProcessingMod.isEnabled()) {
-			FeatureTestSupport.skip("post-processing built-in effect registry", "post-processing module is disabled")
+			TB.skip("post-processing built-in effect registry", "post-processing module is disabled")
 			return
 		}
 
-		FeatureTestSupport.check("post-processing built-in effect registry") {
+		TB.check("post-processing built-in effect registry") {
 			def effects = Client.getPostEffectManager()
 			assert effects != null
 			assert effects.getBlack().getId() != null
@@ -27,6 +27,6 @@ class ScreenEffectsFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("screen effects")
+		TB.unloaded("screen effects")
 	}
 }

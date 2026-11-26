@@ -1,13 +1,13 @@
 package client.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.Client
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 
 class EditorFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
-		FeatureTestSupport.check("in-game editor managers and panels") {
+		TB.check("in-game editor managers and panels") {
 			def editor = Client.getEditorManager()
 			assert editor != null
 			assert editor.getPanels() != null
@@ -18,6 +18,6 @@ class EditorFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("in-game editor")
+		TB.unloaded("in-game editor")
 	}
 }

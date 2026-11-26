@@ -1,6 +1,6 @@
 package server.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.game.common.GameData
 import de.luckymcdev.foundryengine.game.common.GameSession
 import de.luckymcdev.foundryengine.game.common.SimpleState
@@ -9,8 +9,8 @@ import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 class GameSessionFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
-		FeatureTestSupport.check("game session state and persistent data accessors") {
-			def id = FeatureTestSupport.id("session_smoke_test")
+		TB.check("game session state and persistent data accessors") {
+			def id = TB.id("session_smoke_test")
 			def data = new GameData(id)
 			data.putBoolean("ready", true)
 			data.putDouble("progress", 0.75d)
@@ -29,6 +29,6 @@ class GameSessionFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("game sessions")
+		TB.unloaded("game sessions")
 	}
 }

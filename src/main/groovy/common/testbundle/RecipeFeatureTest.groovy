@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items
 
 class RecipeFeatureTest implements BundleEntrypoint {
 	private static final RecipeBuilder SHAPED = RecipeBuilder.shaped(
-			FeatureTestSupport.id("smoke_test_shaped"), Items.DIAMOND_SWORD)
+			TB.id("smoke_test_shaped"), Items.DIAMOND_SWORD)
 			.pattern(" D ", " D ", " S ")
 			.define('D' as char, Items.DIAMOND)
 			.define('S' as char, Items.STICK)
@@ -18,13 +18,13 @@ class RecipeFeatureTest implements BundleEntrypoint {
 			.count(1)
 
 	private static final RecipeBuilder SHAPELESS = RecipeBuilder.shapeless(
-			FeatureTestSupport.id("smoke_test_shapeless"), Items.FLINT_AND_STEEL)
+			TB.id("smoke_test_shapeless"), Items.FLINT_AND_STEEL)
 			.requires(Items.IRON_INGOT)
 			.requires(Items.FLINT)
 			.unlockedBy("has_iron", InventoryChangeTrigger.TriggerInstance.hasItems(Items.IRON_INGOT))
 
 	private static final RecipeBuilder SMELTING = RecipeBuilder.smelting(
-			FeatureTestSupport.id("smoke_test_smelting"), Items.IRON_INGOT)
+			TB.id("smoke_test_smelting"), Items.IRON_INGOT)
 			.ingredient(Items.IRON_ORE)
 			.experience(0.7f)
 			.cookingTime(200)
@@ -32,7 +32,7 @@ class RecipeFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onLoad() {
-		FeatureTestSupport.check("shaped, shapeless, and cooking recipe builders") {
+		TB.check("shaped, shapeless, and cooking recipe builders") {
 			assert SHAPED.getRecipeType() == RecipeBuilder.RecipeType.SHAPED
 			assert SHAPED.getResultCount() == 1
 			assert SHAPELESS.getRecipeType() == RecipeBuilder.RecipeType.SHAPELESS
@@ -49,6 +49,6 @@ class RecipeFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("recipes")
+		TB.unloaded("recipes")
 	}
 }

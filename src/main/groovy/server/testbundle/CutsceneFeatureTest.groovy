@@ -1,6 +1,6 @@
 package server.testbundle
 
-import common.testbundle.FeatureTestSupport
+import common.testbundle.TB
 import de.luckymcdev.foundryengine.cutscene.common.model.Cutscene
 import de.luckymcdev.foundryengine.easing.common.BezierPath
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
@@ -10,7 +10,7 @@ import net.minecraft.world.phys.Vec3
 class CutsceneFeatureTest implements BundleEntrypoint {
 	@Override
 	void onLoad() {
-		FeatureTestSupport.check("cutscene path, endpoint rotation, and serialization") {
+		TB.check("cutscene path, endpoint rotation, and serialization") {
 			def start = new Vec3(4, 70, -3)
 			def cutscene = new Cutscene("smoke_test",
 					new Vec2(0, 0), new Vec2(10, 90), new BezierPath(start))
@@ -29,6 +29,6 @@ class CutsceneFeatureTest implements BundleEntrypoint {
 
 	@Override
 	void onUnload() {
-		FeatureTestSupport.unloaded("cutscenes")
+		TB.unloaded("cutscenes")
 	}
 }
