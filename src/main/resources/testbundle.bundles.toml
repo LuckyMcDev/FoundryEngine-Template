@@ -1,13 +1,12 @@
 [[bundles]]
 bundleId = "testbundle"
 version = "0.2.0"
-displayName = "Test Bundle"
-displayURL = "https://github.com/Example"
+displayName = "FoundryEngine Test Bundle"
+displayURL = "https://github.com/ExampleBundle?branch=testbundle"
 authors = "Example"
-description = '''This is a Description'''
+description = '''Side-aware smoke tests for FoundryEngine bundle APIs'''
 dependencies = [
-    "mod:neoforge@26.1.0.1-beta",
-    "bundle:minimal@0.0.1"
+    "mod:neoforge@26.1.0.1-beta"
 ]
 libraries = [
     "net.jthink:jaudiotagger:3.0.1"
