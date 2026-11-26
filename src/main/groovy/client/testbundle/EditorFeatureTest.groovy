@@ -13,6 +13,8 @@ class EditorFeatureTest implements BundleEntrypoint {
 			assert editor.getPanels() != null
 			assert !editor.getPanels().isEmpty()
 			assert Client.getHotKeyManager() != null
+
+			Client.getEditorManager().register(TestBundlePanel.INSTANCE)
 		}
 	}
 

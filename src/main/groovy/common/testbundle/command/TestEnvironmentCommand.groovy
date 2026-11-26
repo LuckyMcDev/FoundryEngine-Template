@@ -1,5 +1,7 @@
-package common.testbundle
+package common.testbundle.command
 
+import common.testbundle.TB
+import common.testbundle.TestAreaTickModule
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.area.AreaMod
 import de.luckymcdev.foundryengine.area.common.AABBArea
@@ -76,8 +78,7 @@ class TestEnvironmentCommand implements BundleEntrypoint {
 		source.sendSuccess(
 				() -> Component.literal("Test cutscene started. Run /testbundle cutscene-stop to remove it."),
 				false)
-		TB.log("[TestBundle] PASS: registered and started cutscene for {}",
-				[player.getGameProfile().getName()] as Object[])
+		TB.log("[TestBundle] PASS: registered and started cutscene for {}", [player.getGameProfile().name()] as Object[])
 		1
 	}
 
@@ -101,7 +102,9 @@ class TestEnvironmentCommand implements BundleEntrypoint {
 		path.updateLUT()
 
 		Vec2 initialRotation = new Vec2(player.getXRot(), player.getYRot())
-		Vec2 finalRotation = new Vec2(player.getXRot() - 8, player.getYRot() + 35)
+		float xRot = (float) (player.getXRot() - 8)
+		float yRot = (float) (player.getYRot() + 35)
+		Vec2 finalRotation = new Vec2(xRot, yRot)
 		def cutscene = new Cutscene(CUTSCENE_NAME, initialRotation, finalRotation, path)
 		cutscene.setDefaultLength(CUTSCENE_LENGTH)
 		cutscene.setDefaultEasing("SINE_IN_OUT")

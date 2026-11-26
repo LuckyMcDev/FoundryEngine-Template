@@ -28,8 +28,9 @@ final class TestAreaTickModule implements AreaTickModule {
 			TB.logD("[TestBundle] Area {} tick {}", [area.id(), ticks] as Object[])
 			level.players().each { player ->
 				if (area.contains(player.blockPosition())) {
-					player.displayClientMessage(
-							Component.literal("TestBundle area tick: ${ticks}/200"), true)
+					player.sendOverlayMessage(
+							Component.literal("TestBundle area tick: ${ticks}/200")
+					)
 				}
 			}
 		}
