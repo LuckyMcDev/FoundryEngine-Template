@@ -42,6 +42,7 @@ repositories {
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 def neoVersion = project(':26.1').property('deps.neo_loader')
+def imguimcVersion = project(':26.1').property('lib.imguimc')
 
 neoForge {
 	version = neoVersion
@@ -54,6 +55,8 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
 	implementation(project(':26.1'))
+	compileOnly("foundry.imguimc:imguimc-neoforge-26.1:${imguimcVersion}")
+	runtimeOnly("foundry.imguimc:imguimc-neoforge-26.1:${imguimcVersion}")
 }
 
 test {
