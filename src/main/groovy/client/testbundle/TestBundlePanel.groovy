@@ -3,14 +3,14 @@ package client.testbundle
 import common.testbundle.TB
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.editor.client.config.PanelCategory
-import de.luckymcdev.foundryengine.editor.client.panel.editor.EditorPanel
+import de.luckymcdev.foundryengine.editor.client.panel.Panel
 import de.luckymcdev.foundryengine.imgui.client.ImGraphicsExtractor
 import imgui.ImGui
 import net.minecraft.client.Minecraft
 
 import java.util.List
 
-class TestBundlePanel extends EditorPanel {
+class TestBundlePanel extends Panel {
 	public static final TestBundlePanel INSTANCE = new TestBundlePanel()
 	private static final String ROOT = "testbundle"
 	private static final String TEST_TREE = TB.id("testbundle_interactive").toString()
